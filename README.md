@@ -95,7 +95,7 @@ A subsequent version introduces a native CUDA/C++ host implementation, removing 
 | | CPU baseline | GPU implementation |
 |---|---|---|
 | Hardware | Intel Core i7-3930K | NVIDIA Tesla K40 |
-| Implementation | MATLAB | Custom CUDA kernels |
+| Implementation | MATLAB R2012a | Custom CUDA kernels |
 | Architecture | x86-64 | NVIDIA Kepler |
 | Relative execution performance | 1× | 20× (and probably more) |
 
@@ -107,7 +107,7 @@ There were further evaluations but the number should be measured again.
 
 The benchmarks were 
 
-This is a historical, application-level benchmark against the MATLAB's C-based CPU implementation.
+This is a historical, application-level benchmark against the MATLAB's C-based CPU implementation (R2012a).
 It us yet to be fully evaluated across different convergence (approximation) bounds.
 
 ### New benchmark (2026)
@@ -127,10 +127,10 @@ The repository preserves historical implementation work alongside subsequent eff
 ### 2013–2014 — Original implementation
 
 - Developed CUDA Monte Carlo integration kernels.
-- Used MATLAB's Parallel Computing Toolbox as the host environment.
+- Used MATLAB's Parallel Computing Toolbox as the host environment to launch this kernel.
 - Evaluated alternative computational and kernel architectures.
 - Conducted performance profiling and numerical experiments on NVIDIA Tesla K40 hardware.
-- Achieved approximately 30× acceleration against the MATLAB CPU baseline.
+- Achieved approximately 30× acceleration against the MATLAB CPU implementation baseline (R2012a).
 
 ### 2015 — Source code publication
 
