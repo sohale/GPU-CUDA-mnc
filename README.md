@@ -117,7 +117,7 @@ TBC.
 
 - `src/` — CUDA and host-side source code.
 - `build/` — Build-related files.
-- `scripts/` — Supporting scripts.
+- `scripts/` — Scripts to stage on AWS.
 - `practice/` — CUDA development and experimental code.
 
 The repository preserves historical implementation work alongside subsequent efforts to modernise the build and execution environment.
