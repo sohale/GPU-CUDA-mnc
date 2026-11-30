@@ -22,7 +22,7 @@ The primary engineering objectives were:
 - High-performance numerical integration in high-dimensional spaces.
 - Massively parallel execution of Monte Carlo algorithms.
 - Optimisation of computationally intensive mathematical functions.
-- Custom implementation of `erc()` and `ercc()` (error function 1-dim Gaussian) and (quasi-) random-number generator.
+- Custom implementation of `erfc()` and `erfcinv()` (error function 1-dim Gaussian) and (quasi-) random-number generator.
 - Efficient GPU memory utilisation and parallel reduction using Tesla architecture thread scheduling, synchronisation barriers.
 - Numerical accuracy, convergence and computational robustness.
 
@@ -45,7 +45,7 @@ High-dimensional probability integration presents several computational challeng
 - Increasing computational cost with dimensionality.
 - Adaptive sampling: Large numbers of integration samples required for numerical accuracy.
 - Dependencies between dimensions within individual integration samples.
-- Evaluation of expensive mathematical functions (`erfc()`) and random-number generation (not natively available on CUDA in 2014).
+- Evaluation of expensive mathematical functions (`erfcinv` , `erfc`) and skip-ahead random-number generation (not natively available on CUDA in 2014).
 - Efficient distribution of computational workloads across GPU threads, local and global memory access locks, caches, bandwidths.
 - Balancing numerical precision, convergence and execution time.
 
@@ -63,7 +63,7 @@ The implementation explores:
 
 - Monte Carlo numerical integration.
 - Adaptive sampling using Cholesky-like transformation.
-- Hand-written `erfc()` implementation.
+- Hand-written `erfc()` and `erfcinv()` implementation.
 - Parallel decomposition of the integration workload.
 - Random sampling strategies.
 - GPU-based evaluation of mathematical functions.
@@ -76,7 +76,7 @@ Alternative kernel architectures, memory layouts, random sampling strategies and
 The development process included:
 
 - Custom CUDA kernel implementation.
-- GPU-aware data representation, memory organisation, srided random number generartion, synchronisation.
+- GPU-aware data representation, memory organisation, fine-tuning srided (skip-ahead) random number generartion, synchronisation.
 - Optimisation of computationally intensive mathematical operations.
 - Evaluation of alternative parallelisation strategies to explore the scheduling, memory locks, global-vs-local memory access locks, topology and bandwidthes, cache hierarchy of Tesla architecture.
 - This required systematic performance profiling and measureing across different performance hypotheses on NVIDIA Tesla K40 (Kepler) hardware. Systematic investigation of performance, numerical precision and convergence trade-offs by correct design of experiments.
